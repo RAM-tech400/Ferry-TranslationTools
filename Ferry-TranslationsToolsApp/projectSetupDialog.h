@@ -15,7 +15,16 @@ public:
     explicit ProjectSetupDialog(QWidget *parent = nullptr);
     ~ProjectSetupDialog();
 
+private slots:
+    void on_buttonBox_accepted();
+
+    void on_pushButtonBrowseProjectPath_clicked();
+
+    void on_pushButtonBrowseSourceFilePath_clicked();
+
 private:
+    bool checkValidInputs();
+
     Ui::ProjectSetupDialog *ui;
 };
 
