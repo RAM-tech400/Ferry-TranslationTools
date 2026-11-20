@@ -26,6 +26,7 @@ private:
     bool checkValidInputs();
 
     Ui::ProjectSetupDialog *ui;
+    void fillComboBox();
 };
 
 #endif // PROJECTSETUPDIALOG_H
