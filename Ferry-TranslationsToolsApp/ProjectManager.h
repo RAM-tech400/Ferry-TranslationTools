@@ -77,11 +77,13 @@ private:
 class ProjectManager : public QObject {
     Q_OBJECT
 public:
+    Project *current() const { return m_current.get(); }
     bool newProject(const QString &name, const QString &filePath, QString *error = nullptr) {
         auto p = std::make_unique<Project>();
         p->setName(name);
         if (!p->saveAs(filePath, error))
             return false;
+        m_current = std::move(p);
         return true;
     }
 
@@ -89,7 +91,10 @@ public:
         auto p = std::make_unique<Project>();
         if (!p->load(filePath, error))
             return false;
+        m_current = std::move(p);
         return true;
     }
+
+    std::unique_ptr<Project> m_current;
 };
 #endif // PROJECTMANAGER_H
