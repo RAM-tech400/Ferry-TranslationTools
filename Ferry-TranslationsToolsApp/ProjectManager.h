@@ -13,12 +13,26 @@ public:
 
     QString filePath() const { return m_filePath; }
     QString name() const { return m_name; }
+    QString sourceLanguageCode() const { return m_source_language_code; }
+    QString sourceFilePath() const { return m_source_file_path; }
     // TODO: Add more information of project if needed in future.
 
     void setName(const QString &v) {
         if (v == m_name)
             return;
         m_name = v;
+    }
+
+    void setSourceLanguageCode(const QString &v) {
+        if (v == m_source_language_code)
+            return;
+        m_source_language_code = v;
+    }
+
+    void setSourceFilePath(const QString &v) {
+        if (v == m_source_file_path)
+            return;
+        m_source_file_path = v;
     }
 
     bool save(QString *error = nullptr) {
@@ -54,6 +68,8 @@ public:
 private:
     QString m_name;
     QString m_filePath;
+    QString m_source_language_code;
+    QString m_source_file_path;
 };
 
 // Project Manager for managing all projects.
