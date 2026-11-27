@@ -51,7 +51,7 @@ public:
         // TODO: For now we just save project name and source language yet, change it later.
         if (!cfg.save(filePath, error))
             return false;
-        m_filePath = QDir::cleanPath(QFileInfo(filePath).absolutePath());
+        m_filePath = QDir::cleanPath(QFileInfo(filePath).absoluteFilePath());
         return true;
     }
 
