@@ -46,7 +46,9 @@ public:
     bool saveAs (const QString &filePath, QString *error = nullptr) {
         ProjectConfig cfg;
         cfg.setValue("project.name", m_name);
-        // TODO: For now we just save project name yet, change it later.
+        cfg.setValue("project.sourceLanguageCode", m_source_language_code);
+        cfg.setValue("project.sourceFilePath", m_source_file_path);
+        // TODO: For now we just save project name and source language yet, change it later.
         if (!cfg.save(filePath, error))
             return false;
         m_filePath = QDir::cleanPath(QFileInfo(filePath).absolutePath());
