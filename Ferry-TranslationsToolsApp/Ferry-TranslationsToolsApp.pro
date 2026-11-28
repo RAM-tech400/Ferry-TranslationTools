@@ -14,6 +14,7 @@ SOURCES += \
 HEADERS += \
     ProjectConfig.h \
     ProjectManager.h \
+    Utils.h \
     mainwindow.h \
     projectSetupDialog.h
 
