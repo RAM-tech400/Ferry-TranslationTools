@@ -7,6 +7,7 @@
 #include "QJsonDocument"
 #include "QJsonArray"
 #include "QJsonObject"
+#include "ProjectManager.h"
 #include "Utils.h"
 
 ProjectSetupDialog::ProjectSetupDialog(QWidget *parent)
@@ -41,7 +42,10 @@ void ProjectSetupDialog::fillComboBox(){
 void ProjectSetupDialog::on_buttonBox_accepted()
 {
     if (checkValidInputs()) {
-        // TODO: setupProject();
+        setupProject();
+        close();
+    } else {
+        QMessageBox::warning(this, "Invalid Inputs", "Please fill all the inputs as wanted to continue.");
     }
 }
 
@@ -76,3 +80,22 @@ bool ProjectSetupDialog::checkValidInputs() {
     return isValid;
 }
 
+void ProjectSetupDialog::setupProject() {
+    QString error;
+
+    QString projectName = ui->lineEditProjectName->text();
+    QString projectPath = ui->lineEditProjectPath->text() + "/project.ferry";
+    QString projectSourceFilePath = ui->lineEditSourceFilePath->text();
+    QString projectSourceLanguageCode = languagesJsonToList(":/data/languages.json")
+                                        .at(ui->comboBoxSelectSourceLanguage->currentIndex())
+                                        .toObject().value("language_code").toString();
+    ProjectManager pm;
+    pm.newProject(projectName, projectPath, &error);
+    if (!error.isEmpty())
+        std::cerr << QObject::tr("Cannot create new project. Error message: %1").arg(error).toStdString() << "\n";
+    pm.current()->setSourceFilePath(projectSourceFilePath);
+    pm.current()->setSourceLanguageCode(projectSourceLanguageCode);
+    pm.current()->save(&error);
+    if (!error.isEmpty())
+        std::cerr << QObject::tr("Cannot save project changes. Error message: %1").arg(error).toStdString() << "\n";
+}

@@ -25,6 +25,8 @@ private slots:
 private:
     bool checkValidInputs();
 
+    void setupProject();
+
     Ui::ProjectSetupDialog *ui;
     void fillComboBox();
 };
