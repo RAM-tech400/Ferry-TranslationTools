@@ -2,4 +2,8 @@
     <qresource prefix="/data">
         <file>../languages.json</file>
     </qresource>
+    <qresource prefix="/icons">
+        <file alias="ferry_icon.svg">res/Icons/Ferry-TranslationTools-Icon.svg</file>
+    </qresource>
+
 </RCC>
