@@ -7,6 +7,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    connect(ui->pushButtonNewProject, &QPushButton::clicked, this, &MainWindow::onPushButtonNewProjectClicked);
 }
 
 MainWindow::~MainWindow()
@@ -14,7 +15,7 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_pushButton_clicked()
+void MainWindow::onPushButtonNewProjectClicked()
 {
     ProjectSetupDialog projectSetupDialog(this);
     projectSetupDialog.exec();

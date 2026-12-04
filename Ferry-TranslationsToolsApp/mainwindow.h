@@ -18,7 +18,7 @@ public:
     ~MainWindow() override;
 
 private slots:
-    void on_pushButton_clicked();
+    void onPushButtonNewProjectClicked();
 
 private:
     Ui::MainWindow *ui;
