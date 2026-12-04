@@ -9,18 +9,21 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
-    projectSetupDialog.cpp
+    projectSetupDialog.cpp \
+    projectwindow.cpp
 
 HEADERS += \
     ProjectConfig.h \
     ProjectManager.h \
     Utils.h \
     mainwindow.h \
-    projectSetupDialog.h
+    projectSetupDialog.h \
+    projectwindow.h
 
 FORMS += \
     mainwindow.ui \
-    project_setup_dialog.ui
+    project_setup_dialog.ui \
+    projectwindow.ui
 
 RESOURCES += resources.qrc
 
