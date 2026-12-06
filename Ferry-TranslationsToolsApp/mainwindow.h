@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <projectwindow.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +22,9 @@ private slots:
     void onPushButtonNewProjectClicked();
 
 private:
+    void openProjectWindow(QString &path);
+
     Ui::MainWindow *ui;
+    ProjectWindow *projectWindow = nullptr;
 };
 #endif // MAINWINDOW_H

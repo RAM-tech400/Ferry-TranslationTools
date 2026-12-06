@@ -15,6 +15,9 @@ public:
     explicit ProjectSetupDialog(QWidget *parent = nullptr);
     ~ProjectSetupDialog();
 
+signals:
+    void projectCreated(QString &path);
+
 private slots:
     void on_pushButtonBrowseProjectPath_clicked();
 

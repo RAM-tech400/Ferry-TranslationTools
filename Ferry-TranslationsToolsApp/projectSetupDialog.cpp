@@ -98,4 +98,5 @@ void ProjectSetupDialog::setupProject() {
     pm.current()->save(&error);
     if (!error.isEmpty())
         std::cerr << QObject::tr("Cannot save project changes. Error message: %1").arg(error).toStdString() << "\n";
+    emit projectCreated(projectPath);
 }

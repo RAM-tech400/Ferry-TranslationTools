@@ -18,5 +18,15 @@ MainWindow::~MainWindow()
 void MainWindow::onPushButtonNewProjectClicked()
 {
     ProjectSetupDialog projectSetupDialog(this);
+    connect(&projectSetupDialog, &ProjectSetupDialog::projectCreated, this, &MainWindow::openProjectWindow);
     projectSetupDialog.exec();
+}
+
+void MainWindow::openProjectWindow(QString &path) {
+    if (!projectWindow) {
+        // TODO: Pass the path into ProjectWindow to open that project.
+        projectWindow = new ProjectWindow();
+    }
+    projectWindow->show();
+    close();
 }
