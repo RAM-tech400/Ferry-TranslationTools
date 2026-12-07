@@ -37,7 +37,7 @@ void MainWindow::onPushButtonOpenProjectClicked()
 void MainWindow::openProjectWindow(QString &path) {
     if (!projectWindow) {
         // TODO: Pass the path into ProjectWindow to open that project.
-        projectWindow = new ProjectWindow();
+        projectWindow = new ProjectWindow(path);
     }
     projectWindow->show();
     close();

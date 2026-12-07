@@ -12,11 +12,12 @@ class ProjectWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit ProjectWindow(QWidget *parent = nullptr);
+    explicit ProjectWindow(QString path, QWidget *parent = nullptr);
     ~ProjectWindow();
 
 private:
     Ui::ProjectWindow *ui;
+    QString path;
 };
 
 #endif // PROJECTWINDOW_H
