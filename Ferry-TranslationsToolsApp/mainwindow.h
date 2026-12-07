@@ -21,6 +21,8 @@ public:
 private slots:
     void onPushButtonNewProjectClicked();
 
+    void onPushButtonOpenProjectClicked();
+
 private:
     void openProjectWindow(QString &path);
 
