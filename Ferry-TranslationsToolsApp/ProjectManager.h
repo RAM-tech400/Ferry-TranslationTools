@@ -20,23 +20,27 @@ public:
     void setName(const QString &v) {
         if (v == m_name)
             return;
+        qDebug() << "Setting project name: " << v;
         m_name = v;
     }
 
     void setSourceLanguageCode(const QString &v) {
         if (v == m_source_language_code)
             return;
+        qDebug() << "Setting project source language code: " << v;
         m_source_language_code = v;
     }
 
     void setSourceFilePath(const QString &v) {
         if (v == m_source_file_path)
             return;
+        qDebug() << "Setting project source file path: " << v;
         m_source_file_path = v;
     }
 
     bool save(QString *error = nullptr) {
         if (m_filePath.isEmpty()) {
+            qCritical() << "Project has no file path yet.";
             if (error) *error = tr("Project has no file path yet.");
             return false;
         }
@@ -44,13 +48,19 @@ public:
     }
 
     bool saveAs (const QString &filePath, QString *error = nullptr) {
+        qDebug() << "Begin to saving file into " << filePath;
         ProjectConfig cfg;
         cfg.setValue("project.name", m_name);
         cfg.setValue("project.sourceLanguageCode", m_source_language_code);
         cfg.setValue("project.sourceFilePath", m_source_file_path);
         // TODO: For now we just save project name and source language yet, change it later.
         if (!cfg.save(filePath, error))
+        {
+            qCritical() << "Saving project config returns fail!";
             return false;
+        }
+        qDebug() << "Project data saved into config JSON file successfully. Path:"
+                     << filePath << "; Updating m_filePath...";
         m_filePath = QDir::cleanPath(QFileInfo(filePath).absoluteFilePath());
         return true;
     }
@@ -62,6 +72,7 @@ public:
             qCritical() << "Cannot load project. ProjectConfing.load() goes fial.";
             return false;
         }
+        qDebug() << "Project loaded successfully. Setting name and filePath";
         m_name = cfg.value("project.name").toString();
         m_filePath = QDir::cleanPath(QFileInfo(filePath).absoluteFilePath());
         return true;
@@ -81,18 +92,27 @@ class ProjectManager : public QObject {
 public:
     Project *current() const { return m_current.get(); }
     bool newProject(const QString &name, const QString &filePath, QString *error = nullptr) {
+        qDebug() << "Begin create new project: name = " << name << ", file path = " << filePath;
         auto p = std::make_unique<Project>();
         p->setName(name);
         if (!p->saveAs(filePath, error))
+        {
+            qCritical() << "Cannot create new project called **" << name << "** into " << filePath;
             return false;
+        }
         m_current = std::move(p);
         return true;
     }
 
     bool openProject(const QString &filePath, QString *error = nullptr) {
+        qDebug() << "Openning project from " << filePath;
         auto p = std::make_unique<Project>();
         if (!p->load(filePath, error))
+        {
+            qCritical() << "Cannot open project from " << filePath;
             return false;
+        }
+        qDebug() << "Project **" << p->name() << "** opened successfully. Setting it as current...";
         m_current = std::move(p);
         return true;
     }
