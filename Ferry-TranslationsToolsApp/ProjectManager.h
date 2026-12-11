@@ -74,6 +74,8 @@ public:
         }
         qDebug() << "Project loaded successfully. Setting name and filePath";
         m_name = cfg.value("project.name").toString();
+        m_source_file_path = cfg.value("project.sourceFilePath").toString();
+        m_source_language_code = cfg.value("project.sourceLanguageCode").toString();
         m_filePath = QDir::cleanPath(QFileInfo(filePath).absoluteFilePath());
         return true;
     }
