@@ -15,7 +15,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-QJsonArray languagesJsonToList(const QString &jsonFilePath) {
+inline QJsonArray languagesJsonToList(const QString &jsonFilePath) {
     QFile jsonFile(jsonFilePath);
     if (!jsonFile.open(QIODevice::ReadOnly))
         throw QObject::tr("ERROR: Cannot open json file in read-only mode. %1")
@@ -32,7 +32,7 @@ QJsonArray languagesJsonToList(const QString &jsonFilePath) {
     return doc.array();
 }
 
-QString makeLanguageDisplayText(const QVariantMap &languageMap) {
+inline QString makeLanguageDisplayText(const QVariantMap &languageMap) {
         QString flag = languageMap.value("flag").toString();
         QString label = languageMap.value("label").toString();
         QString nativeLabel = languageMap.value("native_label").toString();
@@ -45,7 +45,7 @@ QString makeLanguageDisplayText(const QVariantMap &languageMap) {
         return result;
 }
 
-QJsonObject getLanguageFromCode(const QJsonArray &languagesArray, const QString &languageCode) {
+inline QJsonObject getLanguageFromCode(const QJsonArray &languagesArray, const QString &languageCode) {
     for (const QJsonValue &v : languagesArray) {
         QJsonObject obj = v.toObject();
         if (obj.value("language_code").toString() == languageCode)
