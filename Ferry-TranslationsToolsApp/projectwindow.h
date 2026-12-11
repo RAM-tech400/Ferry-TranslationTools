@@ -1,6 +1,7 @@
 #ifndef PROJECTWINDOW_H
 #define PROJECTWINDOW_H
 
+#include "ProjectManager.h"
 #include <QMainWindow>
 
 namespace Ui {
@@ -16,8 +17,11 @@ public:
     ~ProjectWindow();
 
 private:
+    void initProject();
+    void updateProjectStatText();
     Ui::ProjectWindow *ui;
     QString path;
+    ProjectManager projectManager;
 };
 
 #endif // PROJECTWINDOW_H
