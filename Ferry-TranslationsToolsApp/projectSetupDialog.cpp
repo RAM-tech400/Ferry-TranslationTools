@@ -31,15 +31,7 @@ void ProjectSetupDialog::fillComboBox(){
     ui->comboBoxSelectSourceLanguage->clear();
     for (const QJsonValue &v : languages) {
         QJsonObject obj = v.toObject();
-        QString flag = obj.value("flag").toString();
-        QString label = obj.value("label").toString();
-        QString nativeLabel = obj.value("native_label").toString();
-        qDebug() << "Language Item -> flag: " << flag << ", label: " << label <<
-            ", native label: " << nativeLabel;
-        QString showText = flag + " " + label;
-        if(label != nativeLabel) {
-            showText += " (" + nativeLabel + ")";
-        }
+        QString showText = makeLanguageDisplayText(obj.toVariantMap());
         qDebug() << "Adding " << showText << " into comboBoxSelectSourceLanguage...";
         ui->comboBoxSelectSourceLanguage->addItem(showText);
     }
