@@ -3,6 +3,7 @@
 
 #include <QMainWindow>
 #include <projectwindow.h>
+#include <QListWidget>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -23,8 +24,11 @@ private slots:
 
     void onPushButtonOpenProjectClicked();
 
+    void onListWidgetItemDoubleClicked(QListWidgetItem *item);
+
 private:
     void openProjectWindow(QString &path);
+    void updateRecentList();
 
     Ui::MainWindow *ui;
     ProjectWindow *projectWindow = nullptr;

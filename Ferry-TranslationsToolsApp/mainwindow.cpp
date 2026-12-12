@@ -11,8 +11,19 @@ MainWindow::MainWindow(QWidget *parent)
 {
     qDebug() << "Setting up main window ui...";
     ui->setupUi(this);
+    connect(ui->listWidget, &QListWidget::itemDoubleClicked, this, &MainWindow::onListWidgetItemDoubleClicked);
     connect(ui->pushButtonOpenProject, &QPushButton::clicked, this, &MainWindow::onPushButtonOpenProjectClicked);
     connect(ui->pushButtonNewProject, &QPushButton::clicked, this, &MainWindow::onPushButtonNewProjectClicked);
+    updateRecentList();
+}
+
+void MainWindow::updateRecentList() {
+    ProjectManager pm;
+    pm.loadRecent();
+    for (const ProjectManager::RecentEntry &recent : pm.recentList()) {
+        ui->listWidget->addItem(recent.name);
+        connect(ui->listWidget, &QListWidget::itemDoubleClicked, this, &MainWindow::onListWidgetItemDoubleClicked);
+    }
 }
 
 MainWindow::~MainWindow()
@@ -51,3 +62,12 @@ void MainWindow::openProjectWindow(QString &path) {
     projectWindow->show();
     close();
 }
+
+void MainWindow::onListWidgetItemDoubleClicked(QListWidgetItem *item)
+{
+    ProjectManager pm;
+    pm.loadRecent();
+    QString path = pm.recentList().at(ui->listWidget->row(item)).path;
+    MainWindow::openProjectWindow(path);
+}
+
